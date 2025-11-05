@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{2983170F-9F3D-4BCD-A805-6013650E1C0E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HSE_Bank_Console", "HSE_Bank_Console\HSE_Bank_Console.csproj", "{8754F835-37DE-4956-9851-F1B1F847C31F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Bank_Lib", "Bank_Lib\Bank_Lib.csproj", "{C49EF9F9-03A2-4BD6-976D-7F06BAA921B9}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{8754F835-37DE-4956-9851-F1B1F847C31F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8754F835-37DE-4956-9851-F1B1F847C31F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8754F835-37DE-4956-9851-F1B1F847C31F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8754F835-37DE-4956-9851-F1B1F847C31F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C49EF9F9-03A2-4BD6-976D-7F06BAA921B9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C49EF9F9-03A2-4BD6-976D-7F06BAA921B9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C49EF9F9-03A2-4BD6-976D-7F06BAA921B9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C49EF9F9-03A2-4BD6-976D-7F06BAA921B9}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{8754F835-37DE-4956-9851-F1B1F847C31F} = {2983170F-9F3D-4BCD-A805-6013650E1C0E}
+		{C49EF9F9-03A2-4BD6-976D-7F06BAA921B9} = {2983170F-9F3D-4BCD-A805-6013650E1C0E}
+	EndGlobalSection
+EndGlobal

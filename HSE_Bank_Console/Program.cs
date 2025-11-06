@@ -22,7 +22,7 @@ namespace HSE_Bank_Console
             CultureInfo culture = new CultureInfo("ru-RU");
             Thread.CurrentThread.CurrentCulture = culture;
             Thread.CurrentThread.CurrentUICulture = culture;
-            
+
             var services = new ServiceCollection();
 
             // Repositories
@@ -44,17 +44,15 @@ namespace HSE_Bank_Console
             services.AddScoped<AccountFacade>();
             services.AddScoped<CategoryFacade>();
             services.AddScoped<OperationFacade>();
-            
-            // Strategy
-            services.AddScoped<IDataParseStrategy, CsvParseStrategy>(); // по умолчанию
+
+            // Import Strategies
             services.AddScoped<CsvParseStrategy>();
             services.AddScoped<JsonParseStrategy>();
-            
-            // Visitors
-            services.AddScoped<IDataVisitor, CsvExportVisitor>();
-            services.AddScoped<IDataVisitor, JsonExportVisitor>();
-            services.AddScoped<IDataVisitor, TxtExportVisitor>();
-            
+
+            // Export Visitors
+            services.AddScoped<CsvExportVisitor>();
+            services.AddScoped<JsonExportVisitor>();
+            services.AddScoped<TxtExportVisitor>();
 
             // CommandInvoker
             services.AddSingleton<CommandInvoker>();
@@ -72,17 +70,18 @@ namespace HSE_Bank_Console
             // Observers
             services.AddSingleton<IObserver, FileLoggerObserver>();
             services.AddSingleton<IObserver, ConsoleNotificationObserver>();
-            
+
             var provider = services.BuildServiceProvider();
-            
+
+            // Подключаем наблюдателей к OperationService
             var operationService = provider.GetRequiredService<IOperationService>();
             if (operationService is IObservable observable)
             {
-                var observers = provider.GetServices<IObserver>();
-                foreach (var obs in observers)
+                foreach (var obs in provider.GetServices<IObserver>())
                     observable.Attach(obs);
             }
 
+            // Запуск главного меню
             var menuService = provider.GetRequiredService<IMenuService>();
             var mainMenu = provider.GetRequiredService<MainMenu>();
             menuService.Show(mainMenu);

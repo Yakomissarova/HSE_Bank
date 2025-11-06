@@ -7,16 +7,17 @@ namespace Bank_Lib.Facades
     {
         private readonly IOperationService _operationService;
         private readonly ICategoryService _categoryService;
-        private readonly IAccountService _accountService;
 
-        public OperationFacade(IOperationService operationService, ICategoryService categoryService, IAccountService accountService)
+        public OperationFacade(
+            IOperationService operationService,
+            ICategoryService categoryService,
+            IAccountService accountService)
         {
             _operationService = operationService;
             _categoryService = categoryService;
-            _accountService = accountService;
         }
 
-        // БАЗОВЫЕ ОПЕРАЦИИ (для команд)
+        // Базовые операции
         public Operation CreateOperation(OperationType type, decimal amount, int accountId, int categoryId, string description = null)
             => _operationService.CreateOperation(type, amount, accountId, categoryId, description);
 
@@ -32,19 +33,40 @@ namespace Bank_Lib.Facades
         public List<Operation> GetAllOperations()
             => _operationService.GetAllOperations();
 
-        public List<Operation> GetOperationsByAccount(int accountId)
-            => _operationService.GetOperationsByAccount(accountId);
-
-        // БИЗНЕС-СЦЕНАРИИ
+        // Бизнес-сценарии
         public Operation AddSalary(int accountId, decimal amount, string period = "")
         {
-            var salaryCategory = _categoryService.GetCategoriesByType(OperationType.Income)
-                .FirstOrDefault(c => c.Name.Contains("Зарплата"))
-                ?? _categoryService.CreateCategory(OperationType.Income, "Зарплата");
+            if (accountId <= 0)
+            {
+                throw new ArgumentException("Некорректный ID счета");
+            }
+
+            if (amount <= 0)
+            {
+                throw new ArgumentException("Сумма должна быть положительной");
+            }
+
+            var categories = _categoryService.GetCategoriesByType(OperationType.Income);
+            Category salaryCategory = null;
+
+            foreach (var c in categories)
+            {
+                if (c.Name.IndexOf("Зарплата", StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    salaryCategory = c;
+                    break;
+                }
+            }
+
+            if (salaryCategory == null)
+            {
+                salaryCategory = _categoryService.CreateCategory(OperationType.Income, "Зарплата");
+            }
+
 
             var description = string.IsNullOrEmpty(period) ? "Зарплата" : $"Зарплата за {period}";
-            return CreateOperation(OperationType.Income, amount, accountId, salaryCategory.Id, description);
+
+            return _operationService.CreateOperation(OperationType.Income, amount, accountId, salaryCategory.Id, description);
         }
-        
     }
 }

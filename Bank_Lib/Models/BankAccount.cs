@@ -1,5 +1,6 @@
 namespace Bank_Lib.Models
 {
+    // Счет
     public class BankAccount
     {
         public int Id { get; set; }

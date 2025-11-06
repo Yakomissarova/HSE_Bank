@@ -9,14 +9,17 @@ namespace Bank_Lib.Facades
         private readonly IOperationService _operationService;
         private readonly ICategoryService _categoryService;
 
-        public AccountFacade(IAccountService accountService, IOperationService operationService, ICategoryService categoryService)
+        public AccountFacade(
+            IAccountService accountService,
+            IOperationService operationService,
+            ICategoryService categoryService)
         {
             _accountService = accountService;
             _operationService = operationService;
             _categoryService = categoryService;
         }
 
-        // БАЗОВЫЕ ОПЕРАЦИИ (для команд)
+        // Базовые операции
         public BankAccount CreateAccount(string name, decimal initialBalance = 0)
             => _accountService.CreateAccount(name, initialBalance);
 
@@ -38,52 +41,65 @@ namespace Bank_Lib.Facades
         public void RecalculateBalance(int accountId)
             => _accountService.RecalculateBalance(accountId);
 
-        // БИЗНЕС-СЦЕНАРИИ (для удобства)
+        // Бизнес-сценарии
         public BankAccount CreateSavingsAccount(string name, decimal initialDeposit = 0)
         {
             if (initialDeposit < 1000)
-                throw new ArgumentException("Минимальный взнос для накопительного счета: 1000 руб");
+            {
+                throw new ArgumentException("Минимальный взнос для накопительного счета: 1000 руб.");
+            }
+
             return CreateAccount($"[Накопительный] {name}", initialDeposit);
         }
 
         public void Transfer(int fromAccountId, int toAccountId, decimal amount, string description = "")
         {
-            // Создаем две разные категории для перевода
-            var transferOutCategory = GetOrCreateCategory("Переводы (исходящие)", OperationType.Expense);
-            var transferInCategory = GetOrCreateCategory("Переводы (входящие)", OperationType.Income);
-    
-            _operationService.CreateOperation(
-                OperationType.Expense, 
-                amount, 
-                fromAccountId, 
-                transferOutCategory.Id, 
-                $"Перевод: {description}"
-            );
+            if (fromAccountId <= 0 || toAccountId <= 0)
+            {
+                throw new ArgumentException("Некорректный ID счета.");
+            }
 
-            _operationService.CreateOperation(
-                OperationType.Income, 
-                amount, 
-                toAccountId, 
-                transferInCategory.Id, 
-                $"Поступление: {description}"
-            );
+            if (fromAccountId == toAccountId)
+            {
+                throw new ArgumentException("Счет отправителя и получателя не могут совпадать.");
+            }
+
+            if (amount <= 0)
+            {
+                throw new ArgumentException("Сумма перевода должна быть положительной.");
+            }
+
+            var transferOutCategory = GetOrCreateCategory("Переводы (исходящие)", OperationType.Expense);
+            var transferInCategory  = GetOrCreateCategory("Переводы (входящие)", OperationType.Income);
+
+            Operation expenseOperation = null;
+            try
+            {
+                expenseOperation = _operationService.CreateOperation(OperationType.Expense, amount, fromAccountId, transferOutCategory.Id, $"Перевод: {description}");
+
+                _operationService.CreateOperation(OperationType.Income, amount, toAccountId, transferInCategory.Id, $"Поступление: {description}");
+            }
+            catch (Exception ex)
+            {
+                if (expenseOperation != null)
+                {
+                    try { _operationService.DeleteOperation(expenseOperation.Id); }
+                    catch (Exception rollbackEx)
+                    {
+                        throw new InvalidOperationException(
+                            $"Ошибка перевода: {ex.Message}. " +
+                            $"Попытка отката также неудачна: {rollbackEx.Message}");
+                    }
+                }
+                throw new InvalidOperationException($"Ошибка при переводе: {ex.Message}");
+            }
         }
 
         public decimal GetTotalBalance()
-        {
-            decimal sum = 0;
-            foreach (var account in _accountService.GetAllAccounts())
-            {
-                sum += account.Balance;
-            }
-            return sum;
-        }
+            => _accountService.GetAllAccounts().Sum(a => a.Balance);
 
         private Category GetOrCreateCategory(string name, OperationType type)
-        {
-            return _categoryService.GetCategoriesByType(type)
-                .FirstOrDefault(c => c.Name == name)
-                ?? _categoryService.CreateCategory(type, name);
-        }
+            => _categoryService.GetCategoriesByType(type).FirstOrDefault(c => c.Name == name)
+               ?? _categoryService.CreateCategory(type, name);
     }
 }

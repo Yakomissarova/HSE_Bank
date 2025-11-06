@@ -1,6 +1,4 @@
 using Bank_Lib.Models;
-using Bank_Lib.Services.Interfaces;
-using System;
 using Bank_Lib.Facades;
 
 namespace Bank_Lib.Commands
@@ -17,8 +15,7 @@ namespace Bank_Lib.Commands
 
         public string Description => $"Добавление операции {_type} на {_amount:C}";
 
-        public AddOperationCommand(OperationFacade operationFacade, OperationType type, 
-            decimal amount, int accountId, int categoryId, string description = null)
+        public AddOperationCommand(OperationFacade operationFacade, OperationType type, decimal amount, int accountId, int categoryId, string description = null)
         {
             _operationFacade = operationFacade;
             _type = type;

@@ -1,9 +1,7 @@
 using Bank_Lib.Data;
 using Bank_Lib.Models;
 using Bank_Lib.Services.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.Linq;
+using Bank_Lib.Factories;
 
 namespace Bank_Lib.Services
 {
@@ -11,23 +9,21 @@ namespace Bank_Lib.Services
     {
         private readonly ICategoryRepository _categoryRepository;
         private readonly IOperationRepository _operationRepository;
+        private readonly IServiceFactory _factory;
 
-        public CategoryService(ICategoryRepository categoryRepository, IOperationRepository operationRepository)
+        public CategoryService(
+            ICategoryRepository categoryRepository,
+            IOperationRepository operationRepository,
+            IServiceFactory factory)
         {
             _categoryRepository = categoryRepository;
             _operationRepository = operationRepository;
+            _factory = factory;
         }
 
         public Category CreateCategory(OperationType type, string name)
         {
-            if (string.IsNullOrWhiteSpace(name))
-                throw new ArgumentException("Название категории не может быть пустым");
-
-            var existingCategories = _categoryRepository.GetByType(type).Where(c => c.IsActive);
-            if (existingCategories.Any(c => c.Name.Equals(name, StringComparison.OrdinalIgnoreCase)))
-                throw new ArgumentException($"Категория с именем '{name}' уже существует для типа {type}");
-
-            var category = new Category(type, name);
+            var category = _factory.CreateCategory(type, name);
             _categoryRepository.Add(category);
             return category;
         }
@@ -54,7 +50,6 @@ namespace Bank_Lib.Services
             var category = _categoryRepository.GetById(id);
             if (category == null) return;
 
-            // SOFT DELETE - помечаем как неактивный
             category.IsActive = false;
             _categoryRepository.Update(category);
         }
@@ -68,20 +63,10 @@ namespace Bank_Lib.Services
             return category;
         }
 
-        public List<Category> GetAllCategories() => _categoryRepository.GetAll().Where(c => c.IsActive).ToList();
-        
-        public List<Category> GetCategoriesByType(OperationType type) => _categoryRepository.GetByType(type).Where(c => c.IsActive).ToList();
+        public List<Category> GetAllCategories() =>
+            _categoryRepository.GetAll().Where(c => c.IsActive).ToList();
 
-        public Category GetOrCreateCategory(OperationType type, string name)
-        {
-            var existingCategories = _categoryRepository.GetByType(type);
-            var existingCategory = existingCategories.FirstOrDefault(c => 
-                c.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
-
-            if (existingCategory != null)
-                return existingCategory;
-
-            return CreateCategory(type, name);
-        }
+        public List<Category> GetCategoriesByType(OperationType type) =>
+            _categoryRepository.GetByType(type).Where(c => c.IsActive).ToList();
     }
 }

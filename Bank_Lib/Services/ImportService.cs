@@ -1,69 +1,69 @@
-using Bank_Lib.Data;
-using Bank_Lib.Import;
+using Bank_Lib.Import.Strategies;
 using Bank_Lib.Models;
 using Bank_Lib.Services.Interfaces;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
 
-namespace Bank_Lib.Services
+namespace Bank_Lib.Import
 {
-    public class ImportService : IImportService
+    public class ImportService : DataImporterBase, IImportService
     {
-        private readonly IAccountRepository _accountRepository;
-        private readonly IOperationRepository _operationRepository;
-        private readonly ICategoryRepository _categoryRepository;
+        private readonly IAccountService _accountService;
+        private readonly ICategoryService _categoryService;
+        private readonly IOperationService _operationService;
 
-        public ImportService(IAccountRepository accountRepository,
-                           IOperationRepository operationRepository,
-                           ICategoryRepository categoryRepository)
+        private IDataParseStrategy _currentStrategy;
+
+        public ImportService(
+            IDataParseStrategy strategy,
+            IAccountService accountService,
+            ICategoryService categoryService,
+            IOperationService operationService)
+            : base(strategy)
         {
-            _accountRepository = accountRepository;
-            _operationRepository = operationRepository;
-            _categoryRepository = categoryRepository;
+            _currentStrategy = strategy;
+            _accountService = accountService;
+            _categoryService = categoryService;
+            _operationService = operationService;
         }
 
-        public void FullImport(string filePath)
+        public void SetFormat(string format)
         {
-            // Базовая реализация - будет расширена
-            if (Path.GetExtension(filePath).ToLower() == ".csv")
+            _currentStrategy = format.ToLower() switch
             {
-                var accounts = ImportAccountsFromCsv(filePath);
-                var categories = ImportCategoriesFromCsv(filePath);
-                var operations = ImportOperationsFromCsv(filePath);
-                
-                foreach (var account in accounts) _accountRepository.Add(account);
-                foreach (var category in categories) _categoryRepository.Add(category);
-                foreach (var operation in operations) _operationRepository.Add(operation);
+                "csv" => new CsvParseStrategy(),
+                "json" => new JsonParseStrategy(),
+                _ => throw new ArgumentException("Неподдерживаемый формат импорта")
+            };
+        }
+
+        public void Import(string filePath)
+        {
+            // переопределяем стратегию перед вызовом шаблонного метода
+            var field = typeof(DataImporterBase).GetField("_strategy", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+            if (field != null)
+            {
+                field.SetValue(this, _currentStrategy);
             }
+
+
+            base.Import(filePath);
         }
 
-        public List<BankAccount> ImportAccountsFromCsv(string filePath)
+        protected override void SaveData(BankData data)
         {
-            // Заглушка
-            return new List<BankAccount>();
-        }
+            foreach (var acc in data.Accounts)
+            {
+                _accountService.CreateAccount(acc.Name, acc.Balance);
+            }
 
-        public List<Category> ImportCategoriesFromCsv(string filePath)
-        {
-            // Заглушка
-            return new List<Category>();
-        }
+            foreach (var cat in data.Categories)
+            {
+                _categoryService.CreateCategory(cat.Type, cat.Name);
+            }
 
-        public List<Operation> ImportOperationsFromCsv(string filePath)
-        {
-            // Заглушка
-            return new List<Operation>();
-        }
-
-        public void ImportFromJson(string filePath)
-        {
-            // Заглушка
-        }
-
-        public void ImportFromYaml(string filePath)
-        {
-            // Заглушка
+            foreach (var op in data.Operations)
+            {
+                _operationService.CreateOperation(op.Type, op.Amount, op.BankAccountId, op.CategoryId, op.Description);
+            }
         }
     }
 }

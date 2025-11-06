@@ -1,5 +1,6 @@
 namespace Bank_Lib.Models
 {
+    // Категория
     public class Category
     {
         public int Id { get; set; }

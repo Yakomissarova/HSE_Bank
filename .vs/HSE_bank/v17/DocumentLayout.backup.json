@@ -1,0 +1,105 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\nkomi\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0412\u0428\u042D\\\u041A\u041F\u041E\\\u041F\u0440\u043E\u0435\u043A\u0442\u044B\\HSE_bank\\HSE_bank\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{8754F835-37DE-4956-9851-F1B1F847C31F}|HSE_Bank_Console\\HSE_Bank_Console.csproj|c:\\users\\nkomi\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0432\u0448\u044D\\\u043A\u043F\u043E\\\u043F\u0440\u043E\u0435\u043A\u0442\u044B\\hse_bank\\hse_bank\\hse_bank_console\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8754F835-37DE-4956-9851-F1B1F847C31F}|HSE_Bank_Console\\HSE_Bank_Console.csproj|solutionrelative:hse_bank_console\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8754F835-37DE-4956-9851-F1B1F847C31F}|HSE_Bank_Console\\HSE_Bank_Console.csproj|c:\\users\\nkomi\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0432\u0448\u044D\\\u043A\u043F\u043E\\\u043F\u0440\u043E\u0435\u043A\u0442\u044B\\hse_bank\\hse_bank\\hse_bank_console\\menus\\mainmenu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8754F835-37DE-4956-9851-F1B1F847C31F}|HSE_Bank_Console\\HSE_Bank_Console.csproj|solutionrelative:hse_bank_console\\menus\\mainmenu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8754F835-37DE-4956-9851-F1B1F847C31F}|HSE_Bank_Console\\HSE_Bank_Console.csproj|c:\\users\\nkomi\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0432\u0448\u044D\\\u043A\u043F\u043E\\\u043F\u0440\u043E\u0435\u043A\u0442\u044B\\hse_bank\\hse_bank\\hse_bank_console\\menus\\importmenu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8754F835-37DE-4956-9851-F1B1F847C31F}|HSE_Bank_Console\\HSE_Bank_Console.csproj|solutionrelative:hse_bank_console\\menus\\importmenu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8754F835-37DE-4956-9851-F1B1F847C31F}|HSE_Bank_Console\\HSE_Bank_Console.csproj|c:\\users\\nkomi\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0432\u0448\u044D\\\u043A\u043F\u043E\\\u043F\u0440\u043E\u0435\u043A\u0442\u044B\\hse_bank\\hse_bank\\hse_bank_console\\menus\\exportmenu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8754F835-37DE-4956-9851-F1B1F847C31F}|HSE_Bank_Console\\HSE_Bank_Console.csproj|solutionrelative:hse_bank_console\\menus\\exportmenu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8754F835-37DE-4956-9851-F1B1F847C31F}|HSE_Bank_Console\\HSE_Bank_Console.csproj|c:\\users\\nkomi\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0432\u0448\u044D\\\u043A\u043F\u043E\\\u043F\u0440\u043E\u0435\u043A\u0442\u044B\\hse_bank\\hse_bank\\hse_bank_console\\menus\\imenu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8754F835-37DE-4956-9851-F1B1F847C31F}|HSE_Bank_Console\\HSE_Bank_Console.csproj|solutionrelative:hse_bank_console\\menus\\imenu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\nkomi\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0412\u0428\u042D\\\u041A\u041F\u041E\\\u041F\u0440\u043E\u0435\u043A\u0442\u044B\\HSE_bank\\HSE_bank\\HSE_Bank_Console\\Program.cs",
+              "RelativeDocumentMoniker": "HSE_Bank_Console\\Program.cs",
+              "ToolTip": "C:\\Users\\nkomi\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0412\u0428\u042D\\\u041A\u041F\u041E\\\u041F\u0440\u043E\u0435\u043A\u0442\u044B\\HSE_bank\\HSE_bank\\HSE_Bank_Console\\Program.cs",
+              "RelativeToolTip": "HSE_Bank_Console\\Program.cs",
+              "ViewState": "AgIAACwAAAAAAAAAAAAnwDsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T20:12:26.831Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "MainMenu.cs",
+              "DocumentMoniker": "C:\\Users\\nkomi\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0412\u0428\u042D\\\u041A\u041F\u041E\\\u041F\u0440\u043E\u0435\u043A\u0442\u044B\\HSE_bank\\HSE_bank\\HSE_Bank_Console\\Menus\\MainMenu.cs",
+              "RelativeDocumentMoniker": "HSE_Bank_Console\\Menus\\MainMenu.cs",
+              "ToolTip": "C:\\Users\\nkomi\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0412\u0428\u042D\\\u041A\u041F\u041E\\\u041F\u0440\u043E\u0435\u043A\u0442\u044B\\HSE_bank\\HSE_bank\\HSE_Bank_Console\\Menus\\MainMenu.cs",
+              "RelativeToolTip": "HSE_Bank_Console\\Menus\\MainMenu.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T20:12:05.165Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ImportMenu.cs",
+              "DocumentMoniker": "C:\\Users\\nkomi\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0412\u0428\u042D\\\u041A\u041F\u041E\\\u041F\u0440\u043E\u0435\u043A\u0442\u044B\\HSE_bank\\HSE_bank\\HSE_Bank_Console\\Menus\\ImportMenu.cs",
+              "RelativeDocumentMoniker": "HSE_Bank_Console\\Menus\\ImportMenu.cs",
+              "ToolTip": "C:\\Users\\nkomi\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0412\u0428\u042D\\\u041A\u041F\u041E\\\u041F\u0440\u043E\u0435\u043A\u0442\u044B\\HSE_bank\\HSE_bank\\HSE_Bank_Console\\Menus\\ImportMenu.cs",
+              "RelativeToolTip": "HSE_Bank_Console\\Menus\\ImportMenu.cs",
+              "ViewState": "AgIAADgAAAAAAAAAAAAgwE0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T20:11:38.268Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "IMenu.cs",
+              "DocumentMoniker": "C:\\Users\\nkomi\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0412\u0428\u042D\\\u041A\u041F\u041E\\\u041F\u0440\u043E\u0435\u043A\u0442\u044B\\HSE_bank\\HSE_bank\\HSE_Bank_Console\\Menus\\IMenu.cs",
+              "RelativeDocumentMoniker": "HSE_Bank_Console\\Menus\\IMenu.cs",
+              "ToolTip": "C:\\Users\\nkomi\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0412\u0428\u042D\\\u041A\u041F\u041E\\\u041F\u0440\u043E\u0435\u043A\u0442\u044B\\HSE_bank\\HSE_bank\\HSE_Bank_Console\\Menus\\IMenu.cs",
+              "RelativeToolTip": "HSE_Bank_Console\\Menus\\IMenu.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T20:08:18.327Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ExportMenu.cs",
+              "DocumentMoniker": "C:\\Users\\nkomi\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0412\u0428\u042D\\\u041A\u041F\u041E\\\u041F\u0440\u043E\u0435\u043A\u0442\u044B\\HSE_bank\\HSE_bank\\HSE_Bank_Console\\Menus\\ExportMenu.cs",
+              "RelativeDocumentMoniker": "HSE_Bank_Console\\Menus\\ExportMenu.cs",
+              "ToolTip": "C:\\Users\\nkomi\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0412\u0428\u042D\\\u041A\u041F\u041E\\\u041F\u0440\u043E\u0435\u043A\u0442\u044B\\HSE_bank\\HSE_bank\\HSE_Bank_Console\\Menus\\ExportMenu.cs",
+              "RelativeToolTip": "HSE_Bank_Console\\Menus\\ExportMenu.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T20:07:59.91Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

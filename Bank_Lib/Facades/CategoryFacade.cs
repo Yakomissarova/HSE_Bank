@@ -12,7 +12,7 @@ namespace Bank_Lib.Facades
             _categoryService = categoryService;
         }
 
-        // БАЗОВЫЕ ОПЕРАЦИИ (для команд)
+        //Базовые операции
         public Category CreateCategory(OperationType type, string name)
             => _categoryService.CreateCategory(type, name);
 
@@ -31,12 +31,9 @@ namespace Bank_Lib.Facades
         public List<Category> GetCategoriesByType(OperationType type)
             => _categoryService.GetCategoriesByType(type);
 
-        // БИЗНЕС-СЦЕНАРИИ
+        // Бизнес-сценарий
         public Category GetOrCreateCategory(string name, OperationType type)
-        {
-            return GetCategoriesByType(type)
-                       .FirstOrDefault(c => c.Name == name)
-                   ?? CreateCategory(type, name);
-        }
+            => GetCategoriesByType(type).FirstOrDefault(c => c.Name == name)
+               ?? CreateCategory(type, name);
     }
 }

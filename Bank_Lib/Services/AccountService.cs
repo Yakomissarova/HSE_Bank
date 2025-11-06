@@ -1,29 +1,28 @@
 using Bank_Lib.Data;
 using Bank_Lib.Models;
 using Bank_Lib.Services.Interfaces;
-
+using Bank_Lib.Factories;
 namespace Bank_Lib.Services
 {
     public class AccountService : IAccountService
     {
         private readonly IAccountRepository _accountRepository;
         private readonly IOperationRepository _operationRepository;
+        private readonly IServiceFactory _factory;
 
-        public AccountService(IAccountRepository accountRepository, IOperationRepository operationRepository)
+        public AccountService(
+            IAccountRepository accountRepository,
+            IOperationRepository operationRepository,
+            IServiceFactory factory)
         {
             _accountRepository = accountRepository;
             _operationRepository = operationRepository;
+            _factory = factory;
         }
 
         public BankAccount CreateAccount(string name, decimal initialBalance = 0)
         {
-            if (string.IsNullOrWhiteSpace(name))
-                throw new ArgumentException("Название счета не может быть пустым");
-
-            if (initialBalance < 0)
-                throw new ArgumentException("Начальный баланс не может быть отрицательным");
-
-            var account = new BankAccount(name, initialBalance);
+            var account = _factory.CreateBankAccount(name, initialBalance);
             _accountRepository.Add(account);
             return account;
         }
@@ -46,15 +45,15 @@ namespace Bank_Lib.Services
             var account = _accountRepository.GetById(id);
             if (account == null) return;
 
-            // SOFT DELETE - помечаем как неактивный
             account.IsActive = false;
             _accountRepository.Update(account);
         }
 
         public BankAccount GetAccount(int id) => _accountRepository.GetById(id);
 
-        public List<BankAccount> GetAllAccounts() => _accountRepository.GetAll().Where(a => a.IsActive).ToList();
-        
+        public List<BankAccount> GetAllAccounts() =>
+            _accountRepository.GetAll().Where(a => a.IsActive).ToList();
+
         public decimal GetAccountBalance(int id)
         {
             var account = _accountRepository.GetById(id);
@@ -68,7 +67,7 @@ namespace Bank_Lib.Services
 
             var operations = _operationRepository.GetByAccountId(accountId);
             var newBalance = operations.Sum(op => op.Type == OperationType.Income ? op.Amount : -op.Amount);
-            
+
             account.Balance = newBalance;
             _accountRepository.Update(account);
         }

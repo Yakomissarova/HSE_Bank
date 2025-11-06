@@ -1,6 +1,6 @@
 namespace Bank_Lib.Commands;
-using Bank_Lib.Facades;
-using Bank_Lib.Models;
+using Facades;
+using Models;
 
 public class AddSalaryCommand : ICommand
 {

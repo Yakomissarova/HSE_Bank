@@ -5,7 +5,7 @@ namespace HSE_Bank_Console.Menus
 {
     public abstract class MenuBase : IMenu
     {
-        protected readonly IList<MenuItem> Items = new List<MenuItem>();
+        private readonly IList<MenuItem> Items = new List<MenuItem>();
         public abstract string Title { get; }
 
         protected void Add(string text, Action action, bool isEnabled = true)
@@ -28,7 +28,7 @@ namespace HSE_Bank_Console.Menus
                 Console.WriteLine($"=== {Title} ===\n");
                 for (int i = 0; i < Items.Count; i++)
                 {
-                    var prefix = i == selected ? "▶ " : "  ";
+                    var prefix = i == selected ? "> " : "  ";
                     var text = Items[i].Text;
                     if (!Items[i].IsEnabled)
                     {
@@ -56,7 +56,6 @@ namespace HSE_Bank_Console.Menus
 
                 if (key == ConsoleKey.UpArrow)
                 {
-                    // move up to previous enabled
                     do
                     {
                         selected = (selected - 1 + Items.Count) % Items.Count;
@@ -71,7 +70,6 @@ namespace HSE_Bank_Console.Menus
                 }
                 else if (key == ConsoleKey.Enter)
                 {
-                    // invoke action
                     var item = Items[selected];
                     if (item.IsEnabled)
                     {
@@ -85,24 +83,12 @@ namespace HSE_Bank_Console.Menus
                             ConsoleHelper.Pause();
                         }
                     }
-                    // after action returns, redraw menu (unless action navigated away)
                 }
                 else if (key == ConsoleKey.Escape)
                 {
-                    // attempt to go back: derived classes should wire action to GoBack
-                    OnEscape();
                     break;
                 }
             }
-        }
-
-        /// <summary>
-        /// Called when user presses Escape. Default: return to previous menu via MenuService if available.
-        /// Derived menus can override for custom behavior.
-        /// </summary>
-        protected virtual void OnEscape()
-        {
-            // If a MenuService is used, derived menus will call its GoBack in their actions.
         }
     }
 }

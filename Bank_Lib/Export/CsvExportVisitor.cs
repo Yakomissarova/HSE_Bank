@@ -1,32 +1,18 @@
-using Bank_Lib.Models;
 using System.Text;
+using Bank_Lib.Models;
 
 namespace Bank_Lib.Export
 {
     public class CsvExportVisitor : IDataVisitor
     {
-        private readonly StringBuilder _csvBuilder = new StringBuilder();
+        private readonly StringBuilder _builder = new();
 
-        public CsvExportVisitor()
-        {
-            _csvBuilder.AppendLine("Type,Id,Name,Balance/Amount,Date,Description,AccountId,CategoryId");
-        }
+        public void Visit(BankAccount account) => _builder.AppendLine($"Account;{account.Id};{account.Name};{account.Balance};{account.IsActive}");
 
-        public void Visit(BankAccount account)
-        {
-            _csvBuilder.AppendLine($"Account,{account.Id},{account.Name},{account.Balance},,,,");
-        }
+        public void Visit(Category category) => _builder.AppendLine($"Category;{category.Id};{category.Name};{category.Type};{category.IsActive}");
 
-        public void Visit(Operation operation)
-        {
-            _csvBuilder.AppendLine($"Operation,{operation.Id},,{operation.Amount},{operation.Date:yyyy-MM-dd},{operation.Description},{operation.BankAccountId},{operation.CategoryId}");
-        }
+        public void Visit(Operation operation) => _builder.AppendLine($"Operation;{operation.Id};{operation.Type};{operation.BankAccountId};{operation.CategoryId};{operation.Amount};{operation.Description};{operation.Date:yyyy-MM-dd}");
 
-        public void Visit(Category category)
-        {
-            _csvBuilder.AppendLine($"Category,{category.Id},{category.Name},,,,,");
-        }
-
-        public string GetResult() => _csvBuilder.ToString();
+        public void SaveToFile(string path) => File.WriteAllText(path, _builder.ToString());
     }
 }

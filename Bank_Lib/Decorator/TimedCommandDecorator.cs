@@ -5,10 +5,7 @@ namespace Bank_Lib.Commands
 {
     public class TimedCommandDecorator : CommandDecorator
     {
-        public TimedCommandDecorator(ICommand decoratedCommand) 
-            : base(decoratedCommand)
-        {
-        }
+        public TimedCommandDecorator(ICommand decoratedCommand) : base(decoratedCommand) {}
 
         public override void Execute()
         {

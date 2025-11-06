@@ -6,6 +6,12 @@ using Bank_Lib.Services.Interfaces;
 using Bank_Lib.Commands;
 using HSE_Bank_Console.Menus;
 using HSE_Bank_Console.MenuService;
+using Bank_Lib.Factories;
+using Bank_Lib.Import;
+using Bank_Lib.Import.Strategies;
+using Bank_Lib.Observers;
+using System.Globalization;
+using Bank_Lib.Export;
 
 namespace HSE_Bank_Console
 {
@@ -13,9 +19,13 @@ namespace HSE_Bank_Console
     {
         static void Main()
         {
+            CultureInfo culture = new CultureInfo("ru-RU");
+            Thread.CurrentThread.CurrentCulture = culture;
+            Thread.CurrentThread.CurrentUICulture = culture;
+            
             var services = new ServiceCollection();
 
-            // Data repositories (scoped)
+            // Repositories
             services.AddScoped<IAccountRepository, AccountRepository>();
             services.AddScoped<ICategoryRepository, CategoryRepository>();
             services.AddScoped<IOperationRepository, OperationRepository>();
@@ -24,31 +34,58 @@ namespace HSE_Bank_Console
             services.AddScoped<IAccountService, AccountService>();
             services.AddScoped<ICategoryService, CategoryService>();
             services.AddScoped<IOperationService, OperationService>();
-            services.AddScoped<IAnalyticsService, AnalyticsService>();
+            services.AddScoped<IExportService, ExportService>();
+            services.AddScoped<IImportService, ImportService>();
+
+            // Factory
+            services.AddScoped<IServiceFactory, ServiceFactory>();
 
             // Facades
             services.AddScoped<AccountFacade>();
             services.AddScoped<CategoryFacade>();
             services.AddScoped<OperationFacade>();
+            
+            // Strategy
+            services.AddScoped<IDataParseStrategy, CsvParseStrategy>(); // по умолчанию
+            services.AddScoped<CsvParseStrategy>();
+            services.AddScoped<JsonParseStrategy>();
+            
+            // Visitors
+            services.AddScoped<IDataVisitor, CsvExportVisitor>();
+            services.AddScoped<IDataVisitor, JsonExportVisitor>();
+            services.AddScoped<IDataVisitor, TxtExportVisitor>();
+            
 
-            // CommandInvoker is shared
+            // CommandInvoker
             services.AddSingleton<CommandInvoker>();
 
-            // Menu system
+            // Menus
             services.AddSingleton<IMenuService, ConsoleMenuService>();
             services.AddSingleton<AccountMenu>();
             services.AddSingleton<CategoryMenu>();
             services.AddSingleton<OperationMenu>();
             services.AddSingleton<CommandHistoryMenu>();
-            // MainMenu needs facades directly for business scenario, so inject AccountFacade, OperationFacade, CategoryFacade
+            services.AddSingleton<ImportMenu>();
+            services.AddSingleton<ExportMenu>();
             services.AddSingleton<MainMenu>();
 
+            // Observers
+            services.AddSingleton<IObserver, FileLoggerObserver>();
+            services.AddSingleton<IObserver, ConsoleNotificationObserver>();
+            
             var provider = services.BuildServiceProvider();
+            
+            var operationService = provider.GetRequiredService<IOperationService>();
+            if (operationService is IObservable observable)
+            {
+                var observers = provider.GetServices<IObserver>();
+                foreach (var obs in observers)
+                    observable.Attach(obs);
+            }
 
-            // start main menu
             var menuService = provider.GetRequiredService<IMenuService>();
-            var main = provider.GetRequiredService<MainMenu>();
-            menuService.Show(main);
+            var mainMenu = provider.GetRequiredService<MainMenu>();
+            menuService.Show(mainMenu);
         }
     }
 }

@@ -15,7 +15,6 @@ namespace HSE_Bank_Console.Menus
         {
             _menuService = menuService;
             _invoker = invoker;
-
             Build();
         }
 
@@ -29,7 +28,6 @@ namespace HSE_Bank_Console.Menus
         private void ShowHistory()
         {
             Console.Clear();
-            Console.WriteLine("=== История команд ===");
             _invoker.ShowHistory();
             ConsoleHelper.Pause();
         }

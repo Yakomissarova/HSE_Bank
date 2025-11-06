@@ -1,5 +1,4 @@
 using Bank_Lib.Models;
-using System.Collections.Generic;
 
 namespace Bank_Lib.Services.Interfaces
 {

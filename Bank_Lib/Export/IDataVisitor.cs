@@ -5,8 +5,8 @@ namespace Bank_Lib.Export
     public interface IDataVisitor
     {
         void Visit(BankAccount account);
-        void Visit(Operation operation);
         void Visit(Category category);
-        string GetResult();
+        void Visit(Operation operation);
+        void SaveToFile(string path);
     }
 }

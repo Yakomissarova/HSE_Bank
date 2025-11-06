@@ -19,7 +19,6 @@ namespace HSE_Bank_Console.Menus
             _menuService = menuService;
             _facade = facade;
             _invoker = invoker;
-
             Build();
         }
 

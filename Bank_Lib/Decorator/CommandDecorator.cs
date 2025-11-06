@@ -8,8 +8,14 @@ namespace Bank_Lib.Commands
 
         protected CommandDecorator(ICommand decoratedCommand)
         {
-            _decoratedCommand = decoratedCommand ?? throw new ArgumentNullException(nameof(decoratedCommand));
+            if (decoratedCommand == null)
+            {
+                throw new ArgumentNullException(nameof(decoratedCommand));
+            }
+
+            _decoratedCommand = decoratedCommand;
         }
+
 
         public virtual string Description => _decoratedCommand.Description;
 

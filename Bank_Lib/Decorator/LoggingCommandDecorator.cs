@@ -2,6 +2,7 @@ using System;
 
 namespace Bank_Lib.Commands
 {
+    // Не придумала как использовать пока
     public class LoggingCommandDecorator : CommandDecorator
     {
         public LoggingCommandDecorator(ICommand decoratedCommand) 

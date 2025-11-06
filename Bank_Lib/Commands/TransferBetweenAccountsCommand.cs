@@ -1,5 +1,5 @@
 namespace Bank_Lib.Commands;
-using Bank_Lib.Facades;
+using Facades;
 
 public class TransferBetweenAccountsCommand : ICommand
 {
@@ -32,7 +32,6 @@ public class TransferBetweenAccountsCommand : ICommand
     {
         if (_transferCompleted)
         {
-            // Обратный перевод для отмены
             _accountFacade.Transfer(_toAccountId, _fromAccountId, _amount, $"Отмена: {_description}");
             Console.WriteLine($"Перевод отменен: {_amount:C} возвращено со счета {_toAccountId} на счет {_fromAccountId}");
         }

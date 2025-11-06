@@ -15,7 +15,16 @@ namespace Bank_Lib.Data
 
         public void Update(BankAccount account)
         {
-            var existing = _accounts.FirstOrDefault(a => a.Id == account.Id);
+            BankAccount existing = null;
+            for (int i = 0; i < _accounts.Count; i++)
+            {
+                if (_accounts[i].Id == account.Id)
+                {
+                    existing = _accounts[i];
+                    break;
+                }
+            }
+
             if (existing != null)
             {
                 existing.Name = account.Name;
@@ -26,15 +35,44 @@ namespace Bank_Lib.Data
 
         public void Delete(int id)
         {
-            var account = _accounts.FirstOrDefault(a => a.Id == id);
-            if (account != null)
-                _accounts.Remove(account);
+            BankAccount accountToRemove = null;
+            for (int i = 0; i < _accounts.Count; i++)
+            {
+                if (_accounts[i].Id == id)
+                {
+                    accountToRemove = _accounts[i];
+                    break;
+                }
+            }
+
+            if (accountToRemove != null)
+                _accounts.Remove(accountToRemove);
         }
 
-        public BankAccount GetById(int id) => _accounts.FirstOrDefault(a => a.Id == id);
+        public BankAccount GetById(int id)
+        {
+            for (int i = 0; i < _accounts.Count; i++)
+            {
+                if (_accounts[i].Id == id)
+                    return _accounts[i];
+            }
+            return null;
+        }
 
-        public List<BankAccount> GetActiveAccounts() => _accounts.Where(a => a.IsActive).ToList();
-        
-        public List<BankAccount> GetAll() => new(_accounts);
+        public List<BankAccount> GetActiveAccounts()
+        {
+            var result = new List<BankAccount>();
+            for (int i = 0; i < _accounts.Count; i++)
+            {
+                if (_accounts[i].IsActive)
+                    result.Add(_accounts[i]);
+            }
+            return result;
+        }
+
+        public List<BankAccount> GetAll()
+        {
+            return new List<BankAccount>(_accounts);
+        }
     }
 }

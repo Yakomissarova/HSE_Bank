@@ -15,7 +15,16 @@ namespace Bank_Lib.Data
 
         public void Update(Category category)
         {
-            var existing = _categories.FirstOrDefault(c => c.Id == category.Id);
+            Category existing = null;
+            for (int i = 0; i < _categories.Count; i++)
+            {
+                if (_categories[i].Id == category.Id)
+                {
+                    existing = _categories[i];
+                    break;
+                }
+            }
+
             if (existing != null)
             {
                 existing.Name = category.Name;
@@ -26,18 +35,55 @@ namespace Bank_Lib.Data
 
         public void Delete(int id)
         {
-            var category = _categories.FirstOrDefault(c => c.Id == id);
-            if (category != null)
-                _categories.Remove(category);
+            Category categoryToRemove = null;
+            for (int i = 0; i < _categories.Count; i++)
+            {
+                if (_categories[i].Id == id)
+                {
+                    categoryToRemove = _categories[i];
+                    break;
+                }
+            }
+
+            if (categoryToRemove != null)
+                _categories.Remove(categoryToRemove);
         }
 
-        public Category GetById(int id) => _categories.FirstOrDefault(c => c.Id == id);
+        public Category GetById(int id)
+        {
+            for (int i = 0; i < _categories.Count; i++)
+            {
+                if (_categories[i].Id == id)
+                    return _categories[i];
+            }
+            return null;
+        }
 
-        public List<Category> GetActiveCategories() => _categories.Where(a => a.IsActive).ToList();
-        
-        public List<Category> GetAll() => new (_categories);
-        
-        public List<Category> GetByType(OperationType type) => 
-            _categories.Where(c => c.Type == type).ToList();
+        public List<Category> GetActiveCategories()
+        {
+            var result = new List<Category>();
+            for (int i = 0; i < _categories.Count; i++)
+            {
+                if (_categories[i].IsActive)
+                    result.Add(_categories[i]);
+            }
+            return result;
+        }
+
+        public List<Category> GetAll()
+        {
+            return new List<Category>(_categories);
+        }
+
+        public List<Category> GetByType(OperationType type)
+        {
+            var result = new List<Category>();
+            for (int i = 0; i < _categories.Count; i++)
+            {
+                if (_categories[i].Type == type)
+                    result.Add(_categories[i]);
+            }
+            return result;
+        }
     }
 }

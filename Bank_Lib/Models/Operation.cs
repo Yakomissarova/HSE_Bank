@@ -2,6 +2,7 @@ using System;
 
 namespace Bank_Lib.Models
 {
+    // Операция
     public class Operation
     {
         public int Id { get; set; }

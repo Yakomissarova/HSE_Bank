@@ -1,81 +1,57 @@
 using Bank_Lib.Models;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
 
 namespace Bank_Lib.Import.Strategies
 {
     public class CsvParseStrategy : IDataParseStrategy
     {
-        public List<BankAccount> ParseAccounts(string filePath)
+        public BankData Parse(string fileContent)
         {
-            var accounts = new List<BankAccount>();
-            var lines = File.ReadAllLines(filePath).Skip(1); // Пропускаем заголовок
-            
+            var data = new BankData();
+            var lines = fileContent.Split(Environment.NewLine, StringSplitOptions.RemoveEmptyEntries);
+
             foreach (var line in lines)
             {
-                var parts = line.Split(',');
-                if (parts.Length >= 3 && parts[0] == "Account")
+                var parts = line.Split(';');
+                if (parts.Length < 2) continue;
+
+                switch (parts[0])
                 {
-                    accounts.Add(new BankAccount
-                    {
-                        Id = int.Parse(parts[1]),
-                        Name = parts[2],
-                        Balance = decimal.Parse(parts[3])
-                    });
+                    case "Account":
+                        data.Accounts.Add(new BankAccount
+                        {
+                            Id = int.Parse(parts[1]),
+                            Name = parts[2],
+                            Balance = decimal.Parse(parts[3]),
+                            IsActive = bool.Parse(parts[4])
+                        });
+                        break;
+
+                    case "Category":
+                        data.Categories.Add(new Category
+                        {
+                            Id = int.Parse(parts[1]),
+                            Name = parts[2],
+                            Type = Enum.Parse<OperationType>(parts[3]),
+                            IsActive = bool.Parse(parts[4])
+                        });
+                        break;
+
+                    case "Operation":
+                        data.Operations.Add(new Operation
+                        {
+                            Id = int.Parse(parts[1]),
+                            Type = Enum.Parse<OperationType>(parts[2]),
+                            BankAccountId = int.Parse(parts[3]),
+                            CategoryId = int.Parse(parts[4]),
+                            Amount = decimal.Parse(parts[5]),
+                            Description = parts[6],
+                            Date = DateTime.Parse(parts[7])
+                        });
+                        break;
                 }
             }
-            
-            return accounts;
-        }
 
-        public List<Operation> ParseOperations(string filePath)
-        {
-            var operations = new List<Operation>();
-            var lines = File.ReadAllLines(filePath).Skip(1);
-            
-            foreach (var line in lines)
-            {
-                var parts = line.Split(',');
-                if (parts.Length >= 7 && parts[0] == "Operation")
-                {
-                    operations.Add(new Operation
-                    {
-                        Id = int.Parse(parts[1]),
-                        Amount = decimal.Parse(parts[3]),
-                        Date = System.DateTime.Parse(parts[4]),
-                        Description = parts[5],
-                        BankAccountId = int.Parse(parts[6]),
-                        CategoryId = int.Parse(parts[7])
-                    });
-                }
-            }
-            
-            return operations;
+            return data;
         }
-
-        public List<Category> ParseCategories(string filePath)
-        {
-            var categories = new List<Category>();
-            var lines = File.ReadAllLines(filePath).Skip(1);
-            
-            foreach (var line in lines)
-            {
-                var parts = line.Split(',');
-                if (parts.Length >= 3 && parts[0] == "Category")
-                {
-                    categories.Add(new Category
-                    {
-                        Id = int.Parse(parts[1]),
-                        Name = parts[2]
-                    });
-                }
-            }
-            
-            return categories;
-        }
-
-        public bool CanHandle(string filePath) => 
-            Path.GetExtension(filePath).ToLower() == ".csv";
     }
 }

@@ -1,5 +1,4 @@
 using Bank_Lib.Facades;
-using Bank_Lib.Services.Interfaces;
 using Bank_Lib.Models;
 
 namespace Bank_Lib.Commands
@@ -30,7 +29,6 @@ namespace Bank_Lib.Commands
             if (_deletedCategory != null)
             {
                 _deletedCategory.IsActive = true;
-                // Нужно обновить через фасад (добавить метод Update в CategoryFacade)
                 Console.WriteLine($"Категория '{_deletedCategory.Name}' восстановлена");
             }
         }
